@@ -115,3 +115,14 @@ terraform apply \
 
 Note: the `vyos_config_block_tree.configs` map is not marked sensitive, so
 `terraform plan/apply` prints the DDNS password in clear text — avoid logging it.
+
+## Update — SOPS moved from PGP to age (2026-12-19)
+
+`.sops.yaml` now encrypts with a single **age** recipient
+(`age19zycawkart4t4l7a238w0n2w0rmw6anjadwv9yr3ce3js4dz3dcqqgkvsw`, present on
+this workstation and on `casa`). The five `settings/*.yaml` files were
+re-wrapped with `sops updatekeys -y` — data unchanged, only the key wrapping;
+the PGP recipient was removed. `sops` and the `carlpett/sops` Terraform
+provider read the age key from `~/.config/sops/age/keys.txt` (the default
+path, no env var needed). Only this repository changed; other repos (e.g.
+`k8s-gitops`) keep their own `.sops.yaml`.

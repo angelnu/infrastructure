@@ -1084,33 +1084,17 @@ hosts:
       is_dhcp: ENC[AES256_GCM,data:7Kaw8fc=,iv:ShiFT2/Xrc/I0m5M5QaqZpEOOmI/8jggja8K19exBGI=,tag:3XVytvqVjhUYBbqYMk93aQ==,type:bool]
       note: null
 sops:
-    kms: []
-    gcp_kms: []
-    azure_kv: []
-    hc_vault: []
-    age: []
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBYLzZVRTNnaWxTZFZBa2pH
+            RjBjWkV6c3RzOGpvZkFuN3NQRzhqRTdiRFhNCkdjNE53dU9YUjRwMEpqbTNpQXF3
+            VW5QaVFKbkdMVkp2S0ErK3craTR0TzgKLS0tIGxCcHRBZk1NVjBOZThzdjlKZnRo
+            RHFQVW5wRjdESEp6WTZib0ZPMTB3dW8KKVVdMFB2GBDhqlWgz28NbxETwJo7fbsN
+            YYfQktEjFBNldCoFbHkeXqaOcWkGuoNm12SY9uyUGYuYZMdSxD+Pbg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age19zycawkart4t4l7a238w0n2w0rmw6anjadwv9yr3ce3js4dz3dcqqgkvsw
     lastmodified: "2026-05-03T11:07:22Z"
     mac: ENC[AES256_GCM,data:VHKax/mheofXBX1iNV1B/lA3qs11DUyvFM/FXoVpjTfsuAy52UeSUvsu3kF5MbQ/V1MAEHCynzC4RGYKRYqYlLrkvQSy0ZNWLGR2ZtHWJKrFeqvkBLSUklYsjpjVhyDHMPwc9FnFZMQ0ItpkgM5g5azAmxrRpjMFLzwMWW9i8ms=,iv:lQQ2qM9pdDSTgCREMtRpbsQfRdI0BARrkDUycX9lQPo=,tag:dkR68lQj5eXsc5jsG1Am/A==,type:str]
-    pgp:
-        - created_at: "2022-03-27T15:40:32Z"
-          enc: |
-            -----BEGIN PGP MESSAGE-----
-
-            hQIMA2CuQNd5ml+/AQ//WxrmRYwAzVSyx6rvJ/f5O55Tq0piMRArKh2WfoT39jyg
-            jQU5zMy5V/CJyFRJOfe1j04D5G+6DUHY9FyNRStTjYMPKSBkI9sOdK2LTW2WzS+E
-            b7wjnfzxk4ELdYM6rKHEwezTc6ICDm1rfjqd+AUh1njlxSVxMB5ZNosMX1I+H0jJ
-            4X6fiUC/NGsrZZJxwdxqQOcSuP3+XXck6E3cgJX9k/TtEYtP1D7gPbyeCWIFkVKS
-            gXL9OaJkaILaIQ2ED2WLeJw7eqNWUpffkq9g+shH72RkmIz9pyJ5M46avfxIm/au
-            X48PTK4OT0aGL+H18cqR48AgOYtNH6FyPyO+KFXEA2gvldwV5GUoce2Kh1kfOI38
-            7U3uTqGxcX2AYGQlZxunGR/fPyzFmsd69KNy/gTdDONR/38PuJSVva2Vpbbug9dx
-            f38pPYBWuCVjcBCRkFVvc/oQ1kPufLSS8Y/560LaoSN6EtAwnO3Bjv45APnzjmWU
-            BTubX6MQ8Tva6G8606zRzOY5LOhngltzjSxG2v9CrpmmYk11b4zbkx3ul6+3LX0Z
-            OaArJzSTpnLrua36m+zk9uvviVPedfBgX3jp87xyDeu0vWYBRsCGCy5dqX8oQ5nP
-            L1rPMYYuxQGvwuHDDFk5SZe+Lpg8SHb9xL1HgazDPZ1DLNStyKziVjAPYoPo2l7S
-            XgFXTH3xzX40b5lm53gBBYEyrA9+wdOamobsKnQ0fns43sKJH89flK5jWtYVdOOE
-            8Rm4X2agFDBQEBwkwfoHnUhv4nIgpcqPpFewSf0ofsdBEiGrZ51auBO6tjoyMDc=
-            =O6Bl
-            -----END PGP MESSAGE-----
-          fp: E61087FD0DC8B3AA734061498564C79FC27F08E2
     unencrypted_suffix: _unencrypted
     version: 3.9.4

@@ -29,6 +29,7 @@ Homelab infrastructure deployed with terraform
         "Foltik/vyoS" = "/root/terraform-provider-vyos"
         "goauthentik/authentik" = "/root/terraform-provider-authentik"
         "DNSMadeEasy/dme" = "/root/go/bin"
+        "angelnu/vyos" = "/root/go/bin"
     }
 
     direct {}

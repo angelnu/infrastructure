@@ -25,9 +25,9 @@ resource "authentik_provider_oauth2" "home_assistant" {
   access_token_validity  = "hours=24"
   refresh_token_validity = "days=30"
   allowed_redirect_uris = [
-    { matching_mode = "strict", url = "https://ha.${var.cluster_short_domain}/auth/oidc/callback" },
-    { matching_mode = "strict", url = "https://ha.pub.${var.cluster_domain}/auth/oidc/callback" },
-    { matching_mode = "strict", url = "https://ha.home.${var.cluster_domain}/auth/oidc/callback" },
+    { matching_mode = "strict", redirect_uri_type = "authorization", url = "https://ha.${var.cluster_short_domain}/auth/oidc/callback" },
+    { matching_mode = "strict", redirect_uri_type = "authorization", url = "https://ha.pub.${var.cluster_domain}/auth/oidc/callback" },
+    { matching_mode = "strict", redirect_uri_type = "authorization", url = "https://ha.home.${var.cluster_domain}/auth/oidc/callback" },
   ]
 }
 

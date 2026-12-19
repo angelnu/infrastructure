@@ -5,8 +5,16 @@ resource "authentik_service_connection_kubernetes" "local" {
 
 resource "authentik_outpost" "ingress_outpost" {
   name = "ingress"
+  # Order mirrors the controller (protocol_providers is an ordered list).
   protocol_providers = [
-    authentik_provider_proxy.default_ingress.id
+    authentik_provider_proxy.default_ingress.id,
+    authentik_provider_proxy.ha_editor_pub.id,
+    authentik_provider_proxy.mealie_pub.id,
+    authentik_provider_proxy.esphome_editor_home.id,
+    authentik_provider_proxy.esphome_editor_pub.id,
+    authentik_provider_proxy.esphome_home.id,
+    authentik_provider_proxy.esphome_pub.id,
+    authentik_provider_proxy.mealie_home.id,
   ]
   service_connection = authentik_service_connection_kubernetes.local.id
   config = jsonencode(yamldecode(<<-EOT

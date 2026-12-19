@@ -1,5 +1,11 @@
 locals {
-  users = { for user in var.network_clients.hosts : user.mac => user if user.mac != null }
+  # Manage only entries with a valid MAC; placeholders (e.g. "tbd") are skipped
+  # so the provider does not reject them (it validates the MAC).
+  users = {
+    for user in var.network_clients.hosts :
+    user.mac => user
+    if user.mac != null && can(regex("^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$", user.mac))
+  }
 }
 
 resource "unifi_user" "user" {

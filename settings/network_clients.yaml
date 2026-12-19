@@ -691,7 +691,7 @@ hosts:
       ip: ENC[AES256_GCM,data:02SGI5vf1Kb7shUp,iv:Lfxyl78I7bEzouNchMrTiVVPCGOcvRrmq2Hu3spvmuQ=,tag:hmCTcrqvEq7npBd7mwPsHQ==,type:str]
       note: null
     - name: ENC[AES256_GCM,data:29RM+bp8JqIwtLEozm6dFpeq,iv:fEr0Otav7ZXC33TEstNZMFz1sLawYISjGACoBKww1yc=,tag:zlrynaFSd0paw/tOwnjPgw==,type:str]
-      mac: ENC[AES256_GCM,data:ldJXSYUqCj3meAv7kSdlGaw=,iv:bKk6bt7Pz4excDZf3iqoaVBqt4OnPdj8/YK+QCDVyTk=,tag:RXon5008+RV2Tv8j2KyTnw==,type:str]
+      mac: ENC[AES256_GCM,data:DgDSBcv1wpdVeD2+ZYFvqF4=,iv:4C9eC4DNMp5FKzsgO4Y/JeimxQd2JwlopGEXEDPe2rU=,tag:QRND39XfAiW3/rVhyFpMPA==,type:str]
       ip: ENC[AES256_GCM,data:pcwLEfkmTb1CsEQz,iv:WNT2t4WJYvFgIxbjn/7paTpdeI2dBsVHWOXJ+lQXuNE=,tag:+twTzLCdJWC+FnG+st/a1g==,type:str]
       note: null
     - name: ENC[AES256_GCM,data:7KZmKaxT8D3SCcaTpV7XnbCS,iv:K6y7lRfTJQTST9iTSCI+5cEUS5gSsC0FJiDsmFeWsaI=,tag:nYNvuIFE/+CxVY3Z9r0wBw==,type:str]
@@ -1103,7 +1103,7 @@ sops:
             mPixNETefEX4YFcKzMks8PalLol4YzKCJUGvlei4DHfRkXAyGiasyw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age16krrdc5j8t9pf5qyldhgq59ayjktrkzs6kq730dpu4lpy6gkt9qqd8keur
-    lastmodified: "2026-05-03T11:07:22Z"
-    mac: ENC[AES256_GCM,data:VHKax/mheofXBX1iNV1B/lA3qs11DUyvFM/FXoVpjTfsuAy52UeSUvsu3kF5MbQ/V1MAEHCynzC4RGYKRYqYlLrkvQSy0ZNWLGR2ZtHWJKrFeqvkBLSUklYsjpjVhyDHMPwc9FnFZMQ0ItpkgM5g5azAmxrRpjMFLzwMWW9i8ms=,iv:lQQ2qM9pdDSTgCREMtRpbsQfRdI0BARrkDUycX9lQPo=,tag:dkR68lQj5eXsc5jsG1Am/A==,type:str]
+    lastmodified: "2026-12-19T23:08:30Z"
+    mac: ENC[AES256_GCM,data:XaN+9hy9Eu+s2UoSjkCz8yABhZnVj25wDuNTYIHtWQztmp6THLZXL0oLPIntjWgebpJekEvv6N4VDVij+HDmugmD1fsd1KmEGwiMAmueEcA27RX/HTYib9l8tzhZa786ifsEG+hh5mPVlRbYOh8x82j5FDRUJmhxWeO8zxiuro4=,iv:XK+LilwTi1qtSY97/zpkxdLWqWj+WXmOtzTKR3e16m0=,tag:3wUXrdQyUe+A0SC1e/x+zQ==,type:str]
     unencrypted_suffix: _unencrypted
-    version: 3.9.4
+    version: 3.13.3

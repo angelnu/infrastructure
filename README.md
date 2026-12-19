@@ -11,10 +11,11 @@ Homelab infrastructure deployed with terraform
 
 ## Usage
 
-1. Ensure terraform and SOPS are installed. SOPS secret must also be set.
-2. `terraform init` to download required modules
-3. get old `terraform.tfstate` or import objects
-3. `terraform apply` to apply changes
+1. Ensure **OpenTofu** (`tofu`) and SOPS are installed, plus the age key and
+   `tofu-age-encryption` (see [Encrypted state](docs/plans/tofu-state-encryption.md)).
+2. `tofu init` to download required modules
+3. `tofu plan` / `tofu apply` to apply changes
+   (the state is age-encrypted and tracked in git).
 
 ## Usefull commands
 

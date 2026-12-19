@@ -2,8 +2,10 @@
 .terraform.lock.hcl
 .terraform/*
 
-# .tfstate files
+# .tfstate files: the main state is encrypted (OpenTofu, see encryption.tf) and
+# tracked; the plaintext backups are not.
 *.tfstate
+!terraform.tfstate
 *.tfstate.*
 
 # .tfvars files

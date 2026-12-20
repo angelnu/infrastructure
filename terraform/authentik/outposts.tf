@@ -15,6 +15,7 @@ resource "authentik_outpost" "ingress_outpost" {
     authentik_provider_proxy.esphome_home.id,
     authentik_provider_proxy.esphome_pub.id,
     authentik_provider_proxy.mealie_home.id,
+    authentik_provider_proxy.vyos_dashboard_home.id,
   ]
   service_connection = authentik_service_connection_kubernetes.local.id
   config = jsonencode(yamldecode(<<-EOT

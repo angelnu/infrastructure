@@ -18,19 +18,27 @@ locals {
 
 resource "vyos_config_block_tree" "tv_via_madrid" {
   count = local.tv_via_madrid_enabled ? 1 : 0
-  path  = "policy route tv-via-madrid"
+  path  = "policy route tv_via_madrid"
 
-  # One rule per TV address (VyOS treats `source address` as a single value
-  # per rule, so a separate rule per address is required). Keys follow the
-  # provider's canonical shape: the key ends at the leaf, its value is the
-  # leaf value.
-  configs = merge([for idx, ip in local.tv_via_madrid_ips : {
-    "rule ${10 + idx} source address" = ip
-    "rule ${10 + idx} description"    = "LG TV living room (${ip}) -> Madrid WireGuard"
-    # keep private destinations on the main table
-    "rule ${10 + idx} destination address" = "!${local.tv_via_madrid_exclude}"
-    "rule ${10 + idx} set table"           = tostring(local.tv_via_madrid_table)
-  }]...)
+  configs = merge(
+    # One rule per TV address (VyOS treats `source address` as a single value
+    # per rule). Keys follow the provider's canonical shape: the key ends at
+    # the leaf, its value is the leaf value.
+    merge([for idx, ip in local.tv_via_madrid_ips : {
+      "rule ${10 + idx} source address" = ip
+      "rule ${10 + idx} description"    = "LG TV living room (${ip}) -> Madrid WireGuard"
+      # keep private destinations on the main table
+      "rule ${10 + idx} destination address" = "!${local.tv_via_madrid_exclude}"
+      "rule ${10 + idx} set table"           = tostring(local.tv_via_madrid_table)
+    }]...),
+    # VyOS only emits the nftables jump into the policy-route chain for the
+    # interfaces listed at the ROUTE level (`conf.interface`); without it the
+    # chain exists but is never reached. LAN interface + its VRRP interface.
+    {
+      "interface ${var.config.networks.lan.device}"                                           = ""
+      "interface ${var.config.networks.lan.device}${var.config.networks.lan.vrrp.nic_suffix}" = ""
+    },
+  )
 
   depends_on = [
     vyos_config_block_tree.vpn_wireguard

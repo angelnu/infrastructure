@@ -61,12 +61,16 @@ resource "vyos_config_block_tree" "failover_routes" {
               metric    = network.priority
               interface = "${network.device}${network.vrrp.nic_suffix}"
             }
-            ] : {
-            "${destination.address} next-hop ${network.nexthop} metric"       = destination.metric
-            "${destination.address} next-hop ${network.nexthop} interface"    = destination.interface
-            "${destination.address} next-hop ${network.nexthop} check target" = jsonencode(var.config.ping_test_ips)
-
+            ] : merge(
+            {
+              "${destination.address} next-hop ${network.nexthop} metric"    = destination.metric
+              "${destination.address} next-hop ${network.nexthop} interface" = destination.interface
+            },
+            {
+              for ip in var.config.ping_test_ips :
+              "${destination.address} next-hop ${network.nexthop} check target ${ip}" => ""
             }
+            )
           ]...
         ) if network.zone == "wan"
       ]...
@@ -76,9 +80,9 @@ resource "vyos_config_block_tree" "failover_routes" {
         merge(
           [for network_name, network in var.config.networks :
             {
-              "${ping}/32 next-hop ${network.nexthop} metric"  = network.priority
-              "${ping}/32 next-hop ${network.nexthop} interface" = "${network.device}${network.vrrp.nic_suffix}"
-              "${ping}/32 next-hop ${network.nexthop} check target" = network.nexthop
+              "${ping}/32 next-hop ${network.nexthop} metric"                          = network.priority
+              "${ping}/32 next-hop ${network.nexthop} interface"                       = "${network.device}${network.vrrp.nic_suffix}"
+              "${ping}/32 next-hop ${network.nexthop} check target ${network.nexthop}" = ""
             }
             if network.zone == "wan"
           ]...

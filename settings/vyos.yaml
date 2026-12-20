@@ -63,11 +63,11 @@ common:
     port_forwards:
         - description: ENC[AES256_GCM,data:1PkUg3oAUA==,iv:qViUzx2X8ExKiiT03yPHCwh5cZUUjCMbSva0SiFpuGk=,tag:GdT7SQvNLKOfZEN+3ssb4g==,type:str]
           port: ENC[AES256_GCM,data:UNsP,iv:SnjOD5ra6EruWVM745bIrTTDHxrgSYld4eUH2u8GN4E=,tag:UMLck4b3pV5Pvd8pLC5i/w==,type:int]
-          protocol: ENC[AES256_GCM,data:ce4H,iv:x/EOlQYiVXcXTUh6bqJ/l9+549kRAMMGffL7RHG1KfE=,tag:9uEbR7/Y1AF6qUIFAro3Bg==,type:str]
+          protocol: ENC[AES256_GCM,data:nR0q,iv:74ncziOZ9ZerhFRs5jx4mmWtn69x4ehQ0RcH470MJqo=,tag:igPW3YsHy3U+D7dfrrFwnA==,type:str]
           address: ENC[AES256_GCM,data:AzhnjeGgQIdIwd4l6A==,iv:O4/HbEnil1XjTB8ccMvs680ft7hpi2+iGFhK19UUIvc=,tag:5MVI7/ZwLCi8ywLAQzXk1Q==,type:str]
         - description: ENC[AES256_GCM,data:tqglNGeVTg==,iv:MYFF7rEgHTxQGR1zZd/UrACFt+RaiG86H0hQBDDt23Y=,tag:xai0OOpucMZgz8CH8cqVbg==,type:str]
           port: ENC[AES256_GCM,data:69uehw==,iv:turjjr/o4XQrBPFp4J3+FDq/CIeFNh86N1TYGE1X4+A=,tag:Wby6yB76/fCnecTk5EmlGQ==,type:int]
-          protocol: ENC[AES256_GCM,data:Cl56,iv:Y4IZkAVdi7hSE+XRuRhOJ7BYcDg4PU8FevsPt2utg70=,tag:7LH1hGmMMmMWkKUEbQApzg==,type:str]
+          protocol: ENC[AES256_GCM,data:nR0q,iv:74ncziOZ9ZerhFRs5jx4mmWtn69x4ehQ0RcH470MJqo=,tag:igPW3YsHy3U+D7dfrrFwnA==,type:str]
           address: ENC[AES256_GCM,data:gCcQM88fQIN99nrZow==,iv:n4wxH29KwCpVmYmtqmUeIXXTmUwUQ5B+V48PpEAkSrI=,tag:LUvbhtlaLA01WbhFE9LdEg==,type:str]
         - description: ENC[AES256_GCM,data:rV9BZp2Kw/7kQ/eDng==,iv:+6Lat3m/AdhmDEPEUX0SPk/gvEzqEgwbS9KmotIdXSg=,tag:52DNn+dtDmO7HuhvT2DsDQ==,type:str]
           port: ENC[AES256_GCM,data:aodZ6A8=,iv:jlCxz23/aoErecqNiEiWYuSLI7pGSHLigglWLPP5b5c=,tag:qLWksWJl765EaGLhk753Kw==,type:int]
@@ -76,25 +76,25 @@ common:
         - description: ENC[AES256_GCM,data:n4lN+2vjNVUIJw==,iv:8G/yUm3vaNs8BOKMlPxiCDeB07EAjo/w99bIdtRMqwg=,tag:BFOMZZ225r8r7iqqdyvMpA==,type:str]
           port: ENC[AES256_GCM,data:jpFioKw=,iv:YlqGh9GS7pNWH9RarG2Yyt3aAo1kE110VHCxQE6eY3s=,tag:CDblKwOgLKhpGHCdqDAy3g==,type:int]
           translationPort: ENC[AES256_GCM,data:vhQ=,iv:X9NO58fD7yAJj+ybf76SGQvNx+Ow3E55YR3h2nJS52w=,tag:H1XKZGGjUUqE06MzDEVg9Q==,type:int]
-          protocol: ENC[AES256_GCM,data:EMjA,iv:dHB1HpJquVIq1i5HeBY+hRXKnM7cfGpiOkRoozT2Oi8=,tag:0LJmVnZzDq3A9cJY+li6jQ==,type:str]
+          protocol: ENC[AES256_GCM,data:nR0q,iv:74ncziOZ9ZerhFRs5jx4mmWtn69x4ehQ0RcH470MJqo=,tag:igPW3YsHy3U+D7dfrrFwnA==,type:str]
           address: ENC[AES256_GCM,data:tNaQhfm0XQthtwKP,iv:9a2XJ3Dm2RE+1oZrQloIcP4aDWQF+U5n8EeCfIMCGkM=,tag:vKDGoHOTkNAxd+saK1QoKg==,type:str]
         - description: ENC[AES256_GCM,data:rqx8IJbGT6fx6k/Y,iv:+gRkSUPoExol/QRHp2Y4SgU5RXFKotn78/Sh4m5mvPQ=,tag:AcL++DscCV72GmqjDACW4Q==,type:str]
           port: ENC[AES256_GCM,data:32o=,iv:Jn8EFRtWw+Fv9ybhZoMQ6mZtKa3MAE3QUxFqeZukI3s=,tag:6xd/BptlV5gsg02SJfbxiw==,type:int]
           translationPort: ENC[AES256_GCM,data:ZXrU6g==,iv:4cBvmHmvOgNUqC5Htvjtf2zNoezVOTOR6igDLc1Kia8=,tag:z2ESOHajH9nP7+qRr7UszQ==,type:int]
-          protocol: ENC[AES256_GCM,data:Nj0/,iv:steQRkqLlMKLUq89ABzXDeHyY9vnOOUJEttd+/q4NFs=,tag:ByC+OSANUCYAu0CcPiAy2w==,type:str]
-          address: ENC[AES256_GCM,data:8cBLvm2jihG4z87i5A==,iv:APbkQOPwnpb1fI5h9aIMcXVSfbB/Tt0ymPFUYRRsUYk=,tag:f1fJumvV1iK+DhXYswkSJg==,type:str]
+          protocol: ENC[AES256_GCM,data:nR0q,iv:74ncziOZ9ZerhFRs5jx4mmWtn69x4ehQ0RcH470MJqo=,tag:igPW3YsHy3U+D7dfrrFwnA==,type:str]
+          address: ENC[AES256_GCM,data:/5RgGcLxo6+TZvMHDg==,iv:eJIX92RIeJxwA5NBlt5waqahio/W4pumjSUIUtlPCzI=,tag:Knq74cCzx2h7YuTl1eRAwA==,type:str]
         - description: ENC[AES256_GCM,data:Nl3hPQGdE1MRCcf8sQ==,iv:1jLIg+o9S86f//VFFLI2cK2e7gNOGzJxC7/mtLGsBqA=,tag:JToSni++kQnb+OJkvX8l8g==,type:str]
           port: ENC[AES256_GCM,data:ML0l,iv:6eCwcw8EDO8l27IrZKhw78sp67zpPONnbLsIEJ0eLdY=,tag:hzPVl82U31sX6NHhFy075Q==,type:int]
-          protocol: ENC[AES256_GCM,data:fKAT,iv:dJR5iVStKaE55wEVQmRirrYZzx9iCbFIWaluGa8Za4o=,tag:k88R/S9uDC6X3shmyUAeLw==,type:str]
-          address: ENC[AES256_GCM,data:MByy5J+fIMolxxRY8g==,iv:5rlpeCWpuqj9qfOs8r2jigTRIGg84AQm9p2C8MYhZaU=,tag:MXmR20TeZU+rGgsdmAQijA==,type:str]
+          protocol: ENC[AES256_GCM,data:nR0q,iv:74ncziOZ9ZerhFRs5jx4mmWtn69x4ehQ0RcH470MJqo=,tag:igPW3YsHy3U+D7dfrrFwnA==,type:str]
+          address: ENC[AES256_GCM,data:/5RgGcLxo6+TZvMHDg==,iv:eJIX92RIeJxwA5NBlt5waqahio/W4pumjSUIUtlPCzI=,tag:Knq74cCzx2h7YuTl1eRAwA==,type:str]
         - description: ENC[AES256_GCM,data:aJ/uvINKSDlCpPCnu44BemTw,iv:LjM+PZDNBp3p4qO3lPwobBUkLj77CEd9Ngd2Fc4l59k=,tag:e+a1V6r/O44FqDrDnusxTQ==,type:str]
           port: ENC[AES256_GCM,data:ipbe,iv:jS17mFHpfhUpevSF8ZiMYCDES5cbtc5SGiI5pZ5tS9I=,tag:cLbRakmkqBlTVlSItYcfEQ==,type:int]
-          protocol: ENC[AES256_GCM,data:uekP,iv:Frsf2vxyq4szJwQFzMGn8Vwn0bilWgvH/5W463AqUKg=,tag:BKsaC2MEXXvZpB83hpSpLw==,type:str]
-          address: ENC[AES256_GCM,data:bIIX+FIMlcUXpw8N9g==,iv:cwSOTOdUsbqXkgdSBXHKDwfQn4BhXMx7+my2RVkpL0M=,tag:RwqSW2JZlKQOwA2e+EyGcg==,type:str]
+          protocol: ENC[AES256_GCM,data:nR0q,iv:74ncziOZ9ZerhFRs5jx4mmWtn69x4ehQ0RcH470MJqo=,tag:igPW3YsHy3U+D7dfrrFwnA==,type:str]
+          address: ENC[AES256_GCM,data:/5RgGcLxo6+TZvMHDg==,iv:eJIX92RIeJxwA5NBlt5waqahio/W4pumjSUIUtlPCzI=,tag:Knq74cCzx2h7YuTl1eRAwA==,type:str]
         - description: ENC[AES256_GCM,data:w/+WOLplvIQcYqp/fQ==,iv:ykVwY13sIpDWFontIPTtD4iqUYaNBc5rGiHDb2k+ZXc=,tag:noGDKHT9vu9A+5gVVApZOw==,type:str]
           port: ENC[AES256_GCM,data:/VVK,iv:pNoQqWHBwNZapo0JJaNzu3+pxnjqd0zHCTjdydsQNm8=,tag:ZRhqsZ0tV2GZt+D7ydeeaw==,type:int]
-          protocol: ENC[AES256_GCM,data:/th8,iv:7Gdui8vQJGvjLmdhDklVwH/QLXpW6NuCpGIGyu8/FPY=,tag:8HR0RBczyBY7WTN4OSN0HQ==,type:str]
-          address: ENC[AES256_GCM,data:ktv1/z0HeFQ8S09AZA==,iv:tRcchrQrvK1zpVnXd56dz8/7++iucygljzrU4+gU/fE=,tag:sDZrub9aqYlaLrNHW7QHcw==,type:str]
+          protocol: ENC[AES256_GCM,data:nR0q,iv:74ncziOZ9ZerhFRs5jx4mmWtn69x4ehQ0RcH470MJqo=,tag:igPW3YsHy3U+D7dfrrFwnA==,type:str]
+          address: ENC[AES256_GCM,data:/5RgGcLxo6+TZvMHDg==,iv:eJIX92RIeJxwA5NBlt5waqahio/W4pumjSUIUtlPCzI=,tag:Knq74cCzx2h7YuTl1eRAwA==,type:str]
         - description: ENC[AES256_GCM,data:HGGBitlZ+yBaiWOMeeqyriNW,iv:gZbfBS8gCiOaID/jKu/4uRavaRPFQqnf4M916A3zMWU=,tag:9qPgvdkxz6me+vxbyfM9ow==,type:str]
           port: ENC[AES256_GCM,data:bdI9,iv:8Vg4wVEdzRiI0JjswCQ6UVF98wDWa/YLpMWkH8sndEE=,tag:8BesUQuHkibJUK0NBMLIyQ==,type:int]
           protocol: ENC[AES256_GCM,data:nR0q,iv:74ncziOZ9ZerhFRs5jx4mmWtn69x4ehQ0RcH470MJqo=,tag:igPW3YsHy3U+D7dfrrFwnA==,type:str]
@@ -207,6 +207,7 @@ primary:
     containers:
         network:
             cidr: ENC[AES256_GCM,data:9WmZXF4avH1hWShYAYIM,iv:w+8dnFgH7D5dgWgLAqM+cGj6tDpml9nNa8f7IDuSlTI=,tag:HlTrlMj+eYsgh8femJXkEg==,type:str]
+            mac: ENC[AES256_GCM,data:WjQzhbEdMz6isiy3gMLZZPQ=,iv:pTxXrz+yd9nrCV7c/QxolCe0MTzJQt5rrP4pZ2QkFt0=,tag:nE6rEnh4p4ZTy19i4wBDuA==,type:str]
 secondary:
     hostname: ENC[AES256_GCM,data:yjVSiyjjDo6vLB3ADKU=,iv:cZe1px5CYNuSI3PEWFUlsnWCC4euTR99z9Sp32WjyUw=,tag:ELH2KnFo31yF//4Kd4MqYw==,type:str]
     vrrp:
@@ -239,6 +240,7 @@ secondary:
     containers:
         network:
             cidr: ENC[AES256_GCM,data:AWi3uR00OztvAPzR3hJFlA==,iv:Ue53Y4snsdnfl74cogK3TUKM3FujiQ6l/5XwfAvdLYc=,tag:kYSqGakWYROlvTBBvYi0Qg==,type:str]
+            mac: ENC[AES256_GCM,data:yHkrM7XHat67yWSVK9f0H/I=,iv:nV98AuPDK2pVgixCeesNbATGzkhhUtFgb97i0cedg84=,tag:oe1jpn9gxoUHQY3e1h1aIA==,type:str]
 sops:
     age:
         - enc: |
@@ -259,7 +261,7 @@ sops:
             yXOr/hc1A5dk8bdQevNPRbhIhOp5GlaYWgjFAGB50uh89CPPy+rrYg==
             -----END AGE ENCRYPTED FILE-----
           recipient: age16krrdc5j8t9pf5qyldhgq59ayjktrkzs6kq730dpu4lpy6gkt9qqd8keur
-    lastmodified: "2026-12-19T20:48:21Z"
-    mac: ENC[AES256_GCM,data:bC9dD7EPS8ZB0oU8cq7V0YuQiRsbm9+kRYlYVhrFP7W/nwtc8XHDyeKTGJ9Id8YTfvyJTnxxOuo/YFQC/naMiZ9skgAehsgLjP5PdIgJdlNvcg2FrsXv1HnU4Lvc1YF8sO5XNsEZDfEol8EMzKhKiF4g+iyQUG6yKcwd/lFKpx0=,iv:8PIzqIBE/wz7fQEnCDoVBfNK+bROWg2DJe3KYmhbtIk=,tag:LQW6yR2hFt9qsDuCWZBtug==,type:str]
+    lastmodified: "2026-12-20T00:18:21Z"
+    mac: ENC[AES256_GCM,data:gyt4RMa0IFmN1bqEvJyMwv+BRpWk0nYzjRqpLfmBicMZMyfjW10mBpcNoMpJZVkiyjs1rhWsYrBazoO9S7sdrzh1QOM4jGePYCnbW08+T6G1vH9mgngRvWUbxq6mipypUsINGg9PN/cNIl+wpzT5wIuB/S1R8dDsy8Zfl2AHqS8=,iv:aDqdj+0jx/zp4pdAQ0mjDT+NQYujP9ZMgN7h0NWLL5w=,tag:7NXCPPZ/YdRxhIte9MkkLw==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3

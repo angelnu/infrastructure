@@ -13,7 +13,10 @@ resource "vyos_config_block_tree" "vpn_wireguard" {
       for site_name, site in var.config.wireguard.peers : {
 
         # Common peer settings
-        "peer ${site_name} allowed-ips" = site.AllowedIPs
+        # When the TV-via-Madrid rule is on, the madrid peer must also permit the
+        # tunnel's full-tunnel destinations (allowed-ips is the peer permit list;
+        # routing stays in the tables). Only ONE peer may carry 0.0.0.0/0.
+        "peer ${site_name} allowed-ips" = (local.tv_via_madrid_enabled && site_name == local.tv_via_madrid_peer) ? jsonencode([site.AllowedIPs, "0.0.0.0/0"]) : site.AllowedIPs
         "peer ${site_name} public-key"  = site.PublicKey
       }
     ]...),

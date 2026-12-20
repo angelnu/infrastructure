@@ -34,9 +34,12 @@ resource "vyos_config_block_tree" "tv_via_madrid" {
     # VyOS only emits the nftables jump into the policy-route chain for the
     # interfaces listed at the ROUTE level (`conf.interface`); without it the
     # chain exists but is never reached. LAN interface + its VRRP interface.
+    # Multi-valued node -> one key with a JSON list (matches the provider read form).
     {
-      "interface ${var.config.networks.lan.device}"                                           = ""
-      "interface ${var.config.networks.lan.device}${var.config.networks.lan.vrrp.nic_suffix}" = ""
+      "interface" = jsonencode([
+        var.config.networks.lan.device,
+        "${var.config.networks.lan.device}${var.config.networks.lan.vrrp.nic_suffix}",
+      ])
     },
   )
 

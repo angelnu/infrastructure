@@ -44,10 +44,10 @@ Wiring as of 2026-12-25. "MLAG slot" is the port number on both CRS310 switches.
 | pve1 | `ether0` (ex-`enp87s0`) | Intel igc 2.5G | `ether0` | onboard `[VERIFY]` | `ether1` → down-ether1 + up-ether1 | primary leg; **old cable flaps, replacement pending** |
 | pve1 | `ether1` (ex-`enp88s0`) | Intel igc 2.5G | `ether1` | add-in `[VERIFY]` | `ether1` → up-ether1 | replaced cable 2026-12-25, stable |
 | pve2 | `ether0` (ex-`nic0`) | Intel I226-V | `ether0` | onboard `[VERIFY]` | `ether2` → down-ether2 + up-ether2 | currently cross-cabled to **up-ether2** (new cable); intended home is down-ether2 |
-| pve2 | `ether1` (ex-`nic1`) | Intel I225-LM | `ether1` | add-in/M.2 `[VERIFY]` | `ether2` → up-ether2 | **PHY dead since 2026-05 (hardware)**; to be replaced by USB adapter |
+| pve2 | `ether1` (ex-`nic1`) | Intel I225-LM | `ether1` | add-in/M.2 `[VERIFY]` | `ether2` → up-ether2 | PHY **revived 2026-12-26** after PSU power-cycle + fresh cables (autotest 5/5 PASS incl. Link) — on probation, USB-adapter fallback only if it lapses |
 | pve3 | `ether0` (ex-`enp2s0`) | Intel I226-V | `ether0` | onboard `[VERIFY]` | `ether3` → down-ether3 + up-ether3 | both legs healthy |
 | pve3 | `ether1` (ex-`enp3s0`) | Intel I226-V | `ether1` | secondary `[VERIFY]` | `ether3` → up-ether3 | both legs healthy |
-| pve4 | `ether0` (ex-`enp89s0`) | Intel I225-LM | `ether0` | onboard | house LAN switch (UniFi) | **no bond** — single uplink; etherN rename applied 2026-12-25 |
+| pve4 | `ether0` (ex-`enp89s0`) | Intel I225-LM | `ether0` | onboard | house LAN switch (UniFi) | single uplink; rename 2026-12-25; **MLAG conversion 2026-12-26** (host `bond4`+`mlag-id=1004` armed on both switches — passive); host reverted to `active-backup` pending the 2.5G USB adapter (mixed-speed 802.3ad churned) |
 | pve5 | `ether0` (ex-`enp3s0`) | Intel I225-V | `ether0` | onboard | house LAN switch (UniFi) | **no bond**; 6-port board, only this one up |
 | pve5 | `ether1` (ex-`enp5s0`) | Intel I225-V | — | onboard | router LAN port | second active port (policy/guest path) |
 | pve6 | `ether0` (ex-`nic0`) | Intel I226-V | `ether0` | onboard `[VERIFY]` | `ether6` → down-ether6 + up-ether6 | both legs healthy |
@@ -82,5 +82,6 @@ Switch port usage (MLAG pairs, same number on both CRS310 boxes):
 - ~~Apply the `etherN` renames~~ — **done 2026-12-25 on ALL 6 hosts** (runtime rename + `systemd` `.link` by MAC + `/etc/network/interfaces` updated in place; per-host backups `*.bak-naming-20261225`).
 - `pve5`: the `enp3s0.3` / `vmbr0v3` pair exists **only at runtime** (no stanza anywhere) — it will vanish at the next `pve5` reboot; formalise it into `/etc/network/interfaces` (vlan-raw-device `ether0`, vlan-id 3) or confirm it is obsolete.
 - `pve1`: replace the flapping primary cable (`servers-switch-down ether1`).
-- `pve2`: restore the intended cabling (`ether0` back to `servers-switch-down ether2`) when the USB
-  adapter lands as `ether1`.
+- Day-2 (when the 2.5G USB adapter arrives for pve4): update `11-ether1.link` with its MAC, `ifreload -a`,
+  watch `Actor Churn` 15 min; clean = flip host bond to `802.3ad` (switches already armed with bond4/mlag 1004),
+  churning = stay `active-backup` permanently. Mixed-speed LACP was proven unstable (2026-12-26).

@@ -88,6 +88,21 @@ resource "vyos_config_block_tree" "failover_routes" {
           ]...
       )]...
     )
+    ,
+    # GitHub image (ghcr/packages) prefixes via Madrid WireGuard — see
+    # registry_via_madrid.tf. One health-checked route per prefix: while the
+    # tunnel checks out the traffic exits through wg01; if Madrid/the tunnel
+    # dies the route is withdrawn and traffic falls back to the WAN defaults.
+    local.registry_via_madrid_enabled && length(local.registry_prefixes) > 0 && local.registry_next_hop != "" ? merge(
+      [for p in local.registry_prefixes : {
+        "${p} next-hop ${local.registry_next_hop} metric"       = "1"
+        "${p} next-hop ${local.registry_next_hop} interface"    = var.config.wireguard.device
+        # onlink: the wg01 next-hop needs it — without it the kernel rejects
+        # the insert with "Nexthop has invalid gateway" (P2P/NOARP interface)
+        "${p} next-hop ${local.registry_next_hop} onlink"       = ""
+        "${p} next-hop ${local.registry_next_hop} check target" = local.registry_check_target
+      }]...
+    ) : {}
   )
   timeouts {
     create  = "60m"

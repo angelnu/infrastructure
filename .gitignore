@@ -1,4 +1,5 @@
 # local .terraform directories
+.terraform/
 .terraform.lock.hcl
 .terraform/*
 

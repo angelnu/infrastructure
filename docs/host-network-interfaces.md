@@ -47,7 +47,8 @@ Wiring as of 2026-12-25. "MLAG slot" is the port number on both CRS310 switches.
 | pve2 | `ether1` (ex-`nic1`) | Intel I225-LM | `ether1` | add-in/M.2 `[VERIFY]` | `ether2` → up-ether2 | PHY **revived 2026-12-26** after PSU power-cycle + fresh cables (autotest 5/5 PASS incl. Link) — on probation, USB-adapter fallback only if it lapses |
 | pve3 | `ether0` (ex-`enp2s0`) | Intel I226-V | `ether0` | onboard `[VERIFY]` | `ether3` → down-ether3 + up-ether3 | both legs healthy |
 | pve3 | `ether1` (ex-`enp3s0`) | Intel I226-V | `ether1` | secondary `[VERIFY]` | `ether3` → up-ether3 | both legs healthy |
-| pve4 | `ether0` (ex-`enp89s0`) | Intel I225-LM | `ether0` | onboard | house LAN switch (UniFi) | single uplink; rename 2026-12-25; **MLAG conversion 2026-12-26** (host `bond4`+`mlag-id=1004` armed on both switches — passive); host reverted to `active-backup` pending the 2.5G USB adapter (mixed-speed 802.3ad churned) |
+| pve4 | `ether0` (ex-`enp89s0`) | Intel I225-LM | `ether0` | onboard | `ether4` → down-ether4 (leg 1) | originally a direct UniFi uplink; re-cabled to servers-switch-down slot 4 (burst-traffic-verified 2026-12-30); reached the house LAN via the ether8 trunk while single-legged; rename 2026-12-25; **MLAG conversion 2026-12-26 → DONE 2026-12-30** (armed on both switches with `mlag-id=1004`, reverted during the mixed-speed churn, completed when the USB leg joined) |
+| pve4 | `ether1` (ex-`enx00e04c68624a`) | Realtek RTL8156 USB 2.5G | `ether1` | USB add-in | `ether4` → up-ether4 (leg 2) | plugged 2026-12-30; MAC `00:e0:4c:68:62:4a` matched in `11-ether1.link` (udev **add** event renames — `change` does not), `usbcore.autosuspend=-1` persisted via grub; **Speed 2500 verified BEFORE flipping to `802.3ad`**: single aggregator with the shared MLAG partner on both CRS310, 90 s watch = 0 error deltas, 0 % ping loss, no switch topology changes |
 | pve5 | `ether0` (ex-`enp3s0`) | Intel I225-V | `ether0` | onboard | house LAN switch (UniFi) | **no bond**; 6-port board, only this one up |
 | pve5 | `ether1` (ex-`enp5s0`) | Intel I225-V | — | onboard | router LAN port | second active port (policy/guest path) |
 | pve6 | `ether0` (ex-`nic0`) | Intel I226-V | `ether0` | onboard `[VERIFY]` | `ether6` → down-ether6 + up-ether6 | both legs healthy |
@@ -60,7 +61,7 @@ Switch port usage (MLAG pairs, same number on both CRS310 boxes):
 | 1 | pve1 leg 2 | pve1 leg 1 | pve1 |
 | 2 | pve2 leg 2 | pve2 leg 1 | pve2 |
 | 3 | pve3 leg 2 | pve3 leg 1 | pve3 |
-| 4 | empty | empty | spare |
+| 4 | pve4 leg 2 (USB) | pve4 leg 1 (onboard) | pve4 MLAG pair (bond completed 2026-12-30) |
 | 5 | empty | empty | spare |
 | 6 | pve6 leg 2 | pve6 leg 1 | pve6 |
 | 7 | NAS leg | NAS leg | storage NAS |
@@ -82,6 +83,4 @@ Switch port usage (MLAG pairs, same number on both CRS310 boxes):
 - ~~Apply the `etherN` renames~~ — **done 2026-12-25 on ALL 6 hosts** (runtime rename + `systemd` `.link` by MAC + `/etc/network/interfaces` updated in place; per-host backups `*.bak-naming-20261225`).
 - `pve5`: the `enp3s0.3` / `vmbr0v3` pair exists **only at runtime** (no stanza anywhere) — it will vanish at the next `pve5` reboot; formalise it into `/etc/network/interfaces` (vlan-raw-device `ether0`, vlan-id 3) or confirm it is obsolete.
 - `pve1`: replace the flapping primary cable (`servers-switch-down ether1`).
-- Day-2 (when the 2.5G USB adapter arrives for pve4): update `11-ether1.link` with its MAC, `ifreload -a`,
-  watch `Actor Churn` 15 min; clean = flip host bond to `802.3ad` (switches already armed with bond4/mlag 1004),
-  churning = stay `active-backup` permanently. Mixed-speed LACP was proven unstable (2026-12-26).
+- ~~Day-2 (2.5G USB adapter for pve4)~~ — **done 2026-12-30**: RTL8156 enrolled as `ether1` (`.link` by MAC + `usbcore.autosuspend=-1` in grub), Speed 2500 confirmed, bond flipped `active-backup` → `802.3ad`; both slaves in one aggregator with the shared MLAG partner; 90 s watch clean (0 error deltas, 0 % loss, switch `bond4` no topology changes). **Leftover**: physical failover test (unplug each leg once while pinging).

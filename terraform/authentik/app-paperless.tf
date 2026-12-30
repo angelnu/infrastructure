@@ -3,11 +3,11 @@ locals {
 }
 
 resource "authentik_provider_oauth2" "paperless" {
-  name                   = "paperless"
-  client_id              = "paperless"
-  client_secret          = var.authentik_config.apps.paperless.client_secret
-  authorization_flow     = authentik_flow.authorization_implicit_consent.uuid
-  invalidation_flow      = authentik_flow.invalidation.uuid
+  name               = "paperless"
+  client_id          = "paperless"
+  client_secret      = var.authentik_config.apps.paperless.client_secret
+  authorization_flow = authentik_flow.authorization_implicit_consent.uuid
+  invalidation_flow  = authentik_flow.invalidation.uuid
   property_mappings = concat(
     data.authentik_property_mapping_provider_scope.oauth2_custom_profile.ids,
     [authentik_property_mapping_provider_scope.paperless_profile.id]

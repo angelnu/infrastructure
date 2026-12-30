@@ -1,8 +1,8 @@
 resource "authentik_provider_oauth2" "flux" {
-  name                       = "flux"
-  sub_mode                   = "user_email"
-  client_id                  = "flux"
-  client_type                = "confidential"
+  name        = "flux"
+  sub_mode    = "user_email"
+  client_id   = "flux"
+  client_type = "confidential"
   # grant_types                = ["authorization_code", "refresh_token"]
   client_secret              = var.authentik_config.apps.flux.client_secret
   authentication_flow        = authentik_flow.login.uuid

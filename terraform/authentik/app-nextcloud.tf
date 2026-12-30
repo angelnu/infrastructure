@@ -1,11 +1,11 @@
 resource "authentik_provider_oauth2" "nextcloud" {
-  name                   = "nextcloud"
-  sub_mode               = "user_email"
-  client_id              = "nextcloud"
-  client_secret          = var.authentik_config.apps.okd.client_secret
-  authentication_flow    = authentik_flow.login.uuid
-  authorization_flow     = authentik_flow.authorization_implicit_consent.uuid
-  invalidation_flow      = authentik_flow.invalidation.uuid
+  name                = "nextcloud"
+  sub_mode            = "user_email"
+  client_id           = "nextcloud"
+  client_secret       = var.authentik_config.apps.okd.client_secret
+  authentication_flow = authentik_flow.login.uuid
+  authorization_flow  = authentik_flow.authorization_implicit_consent.uuid
+  invalidation_flow   = authentik_flow.invalidation.uuid
   property_mappings = concat(
     data.authentik_property_mapping_provider_scope.oauth2.ids,
     [authentik_property_mapping_provider_scope.nextcloud_profile.id]
@@ -19,7 +19,7 @@ resource "authentik_provider_oauth2" "nextcloud" {
   ]
   allowed_redirect_uris = [
     {
-      
+
       matching_mode     = "strict"
       redirect_uri_type = "authorization"
       url               = "https://nextcloud.${var.cluster_short_domain}/index.php/apps/user_oidc/code"

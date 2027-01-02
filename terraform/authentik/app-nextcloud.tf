@@ -8,7 +8,8 @@ resource "authentik_provider_oauth2" "nextcloud" {
   invalidation_flow   = authentik_flow.invalidation.uuid
   property_mappings = concat(
     data.authentik_property_mapping_provider_scope.oauth2.ids,
-    [authentik_property_mapping_provider_scope.nextcloud_profile.id]
+    [authentik_property_mapping_provider_scope.nextcloud_profile.id],
+    data.authentik_property_mapping_provider_scope.offline_access.ids
   )
   signing_key            = data.authentik_certificate_key_pair.generated.id
   access_token_validity  = "hours=24"
@@ -29,6 +30,11 @@ resource "authentik_provider_oauth2" "nextcloud" {
       matching_mode     = "strict"
       redirect_uri_type = "authorization"
       url               = "https://nextcloud.${var.cluster_short_domain}/apps/user_oidc/code"
+    },
+    {
+      matching_mode     = "strict"
+      redirect_uri_type = "authorization"
+      url               = "https://mcp-nextcloud.${var.cluster_short_domain}/auth/callback"
     }
   ]
 }
